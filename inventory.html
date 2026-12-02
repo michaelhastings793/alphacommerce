@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a2d" />
+    <meta name="description" content="AlphaCommerce inventory and returns dashboard demo." />
+    <title>Inventory &amp; operations | AlphaCommerce</title>
+    <link rel="stylesheet" href="inventory.css" />
+    <script src="inventory.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to inventory</a>
+    <div class="app-layout">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="AlphaCommerce home">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span><small>MARKETPLACE</small><strong>AlphaCommerce</strong></span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html"><span aria-hidden="true">⌂</span> Overview</a>
+          <a class="active" href="inventory.html" aria-current="page"><span aria-hidden="true">▦</span> Inventory</a>
+          <a href="profile.html"><span aria-hidden="true">◉</span> Customer profile</a>
+        </nav>
+        <div class="sidebar-note">
+          <span class="live-dot" aria-hidden="true"></span>
+          <div><strong>Demo workspace</strong><small>Changes stay in this browser</small></div>
+        </div>
+      </aside>
+
+      <main id="main" class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">OPERATIONS / INVENTORY</p>
+            <h1>Inventory &amp; returns</h1>
+            <p class="intro">Keep listings, stock, and return requests moving from one place.</p>
+          </div>
+          <button class="button button-primary" id="add-product" type="button"><span aria-hidden="true">＋</span> Add product</button>
+        </header>
+
+        <section class="metrics" aria-label="Inventory summary">
+          <article class="metric-card"><span class="metric-icon blue" aria-hidden="true">▦</span><div><p>Total products</p><strong id="metric-products">—</strong><small>Active listings</small></div></article>
+          <article class="metric-card"><span class="metric-icon violet" aria-hidden="true">▤</span><div><p>Units in stock</p><strong id="metric-units">—</strong><small>Across all products</small></div></article>
+          <article class="metric-card"><span class="metric-icon amber" aria-hidden="true">!</span><div><p>Low stock</p><strong id="metric-low">—</strong><small>At or below reorder level</small></div></article>
+          <article class="metric-card"><span class="metric-icon green" aria-hidden="true">↩</span><div><p>Open returns</p><strong id="metric-returns">—</strong><small>Awaiting a decision</small></div></article>
+        </section>
+
+        <section class="panel inventory-panel" aria-labelledby="inventory-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">CATALOG</p><h2 id="inventory-heading">Product inventory</h2></div>
+            <button class="button button-secondary" id="export-csv" type="button">Export CSV</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span class="visually-hidden">Search products</span><span aria-hidden="true">⌕</span><input id="product-search" type="search" placeholder="Search name or SKU" autocomplete="off" /></label>
+            <label class="filter-label" for="stock-filter">Stock status</label>
+            <select id="stock-filter"><option value="all">All stock</option><option value="low">Low stock</option><option value="in-stock">In stock</option><option value="out">Out of stock</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Product</th><th scope="col">SKU</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+              <tbody id="inventory-rows"></tbody>
+            </table>
+            <p class="empty-state" id="inventory-empty" hidden>No products match those filters.</p>
+          </div>
+        </section>
+
+        <section class="panel returns-panel" aria-labelledby="returns-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">CUSTOMER CARE</p><h2 id="returns-heading">Return requests</h2></div>
+            <span class="subtle-label">Review before deciding</span>
+          </div>
+          <div class="return-list" id="return-list"></div>
+          <p class="empty-state" id="returns-empty" hidden>No return requests yet.</p>
+        </section>
+        <footer class="page-footer">AlphaCommerce operations demo <span>•</span> Inventory is stored on this device only.</footer>
+      </main>
+    </div>
+
+    <dialog id="product-dialog" aria-labelledby="dialog-title">
+      <form id="product-form" method="dialog">
+        <div class="dialog-heading"><div><p class="eyebrow">CATALOG</p><h2 id="dialog-title">Add product</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">×</button></div>
+        <input id="product-id" name="id" type="hidden" />
+        <label for="product-name">Product name</label><input id="product-name" name="name" maxlength="80" required />
+        <label for="product-sku">SKU</label><input id="product-sku" name="sku" maxlength="40" required />
+        <div class="form-row"><div><label for="product-price">Price (USD)</label><input id="product-price" name="price" type="number" min="0" step="0.01" required /></div><div><label for="product-stock">Quantity</label><input id="product-stock" name="stock" type="number" min="0" step="1" required /></div></div>
+        <label for="product-threshold">Low-stock threshold</label><input id="product-threshold" name="threshold" type="number" min="0" step="1" value="5" required />
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="button button-secondary" type="button" id="cancel-dialog">Cancel</button><button class="button button-primary" type="submit">Save product</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
